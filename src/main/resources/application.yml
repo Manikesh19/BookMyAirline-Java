@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: bookmyairline
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/bookmyairline}
+    username: ${DB_USER:bookmyairline}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update # TODO: replace with Flyway migrations
+  kafka:
+    bootstrap-servers: ${KAFKA_SERVERS:localhost:9092}
+    producer:
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        max.block.ms: 3000
+    consumer:
+      auto-offset-reset: earliest
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: com.manikesh.bookmyairline.booking
+app:
+  jwt-secret: ${JWT_SECRET}
+  admin-email: ${ADMIN_EMAIL:}
+  admin-password: ${ADMIN_PASSWORD:}
